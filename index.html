@@ -26,7 +26,12 @@ html,body{margin:0;height:100%;background:#07060B;overflow:hidden}
 #stage.hush [style*="tk 0.34s"]{animation:none !important}
 #vlayer{position:absolute;width:1280px;height:800px;pointer-events:none}
 .vbox{position:absolute;left:150px;top:120px;width:980px;height:552px;background:#000;pointer-events:auto}
-.vbox iframe{width:100%;height:100%;display:block;border:0}
+.vbox{overflow:hidden}
+.vfit{position:absolute;left:0;top:-60px;width:980px;height:672px}
+.vfit iframe{width:100%;height:100%;display:block;border:0;pointer-events:none}
+.vshield{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;cursor:default}
+.vplay{display:none;border:none;cursor:pointer;background:#FFC85A;color:#120F19;font-family:'Galmuri11',monospace;font-weight:700;font-size:26px;padding:16px 30px;box-shadow:0 0 0 4px #120F19,8px 8px 0 rgba(0,0,0,0.45)}
+.vshield.need{background:rgba(7,6,11,0.55)}.vshield.need .vplay{display:block}
 @keyframes bl{0%{background-position:0 0}93%{background-position:-252px 0}96%{background-position:0 0}100%{background-position:0 0}}
 @keyframes tk{0%{background-position:0 0}50%{background-position:-504px 0}100%{background-position:0 0}}
 @keyframes br{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
@@ -266,18 +271,26 @@ function videoFor(name) {
   layer.textContent = "";
   var v = VIDS[name]; if (!v) return;
   var box = document.createElement("div"); box.className = "vbox";
-  var el = document.createElement("div"); box.appendChild(el); layer.appendChild(box);
+  var holder = document.createElement("div"); holder.className = "vfit";
+  var el = document.createElement("div"); holder.appendChild(el); box.appendChild(holder);
+  var shield = document.createElement("div"); shield.className = "vshield";
+  var pb = document.createElement("button"); pb.type = "button"; pb.className = "vplay"; pb.textContent = "▶ 상영 시작";
+  shield.appendChild(pb); box.appendChild(shield); layer.appendChild(box);
+  shield.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  var playing = false, guard = 0;
+  var need = function (on) { shield.classList.toggle("need", on); };
+  pb.addEventListener("click", function () { need(false); if (ytp && ytp.playVideo) ytp.playVideo(); clearTimeout(guard); guard = setTimeout(function () { if (!playing && t === vtok) need(true); }, 2500); });
   ytApi().then(function () {
     if (t !== vtok) return;
-    ytp = new YT.Player(el, { videoId: v.id, width: 980, height: 552,
-      playerVars: { autoplay: 1, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1, fs: 1 },
+    ytp = new YT.Player(el, { videoId: v.id, width: 980, height: 672,
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1, cc_load_policy: 0 },
       events: {
-        onReady: function (e) { if (t === vtok) e.target.playVideo(); },
+        onReady: function (e) { if (t !== vtok) return; e.target.playVideo(); guard = setTimeout(function () { if (!playing && t === vtok) need(true); }, 2500); },
         onStateChange: function (e) {
-          if (e.data !== 0 || t !== vtok) return;
-          var nx = function () { location.hash = "#/" + v.next; };
-          var fe = document.fullscreenElement;
-          if (fe && fe.tagName === "IFRAME") document.exitFullscreen().then(nx, nx); else nx();
+          if (t !== vtok) return;
+          if (e.data === 1) { playing = true; need(false); clearTimeout(guard); }
+          else if (e.data === 2 || e.data === 5) { playing = false; need(true); }
+          else if (e.data === 0) { playing = false; location.hash = "#/" + v.next; }
         } } });
   });
 }
