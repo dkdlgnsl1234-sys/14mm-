@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소감 남기기 · 14mm 마이크로시네마</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Galmuri11';src:url(assets/Galmuri11-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Galmuri11';src:url(assets/Galmuri11.woff2) format('woff2');font-weight:400}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#120F19;color:#F4E8CF;font-family:'Galmuri11',monospace;-webkit-text-size-adjust:100%}
+body{background-color:#120F19;background-image:radial-gradient(#221D2C 1.5px,rgba(0,0,0,0) 1.6px);background-size:16px 16px}
+.mq{position:sticky;top:0;z-index:2;background:#7A2420;box-shadow:0 4px 0 #120F19;padding:14px 16px 12px;text-align:center}
+.mq:before,.mq:after{content:"";position:absolute;left:8px;right:8px;height:6px;background:repeating-linear-gradient(90deg,#FFC85A 0 6px,rgba(0,0,0,0) 6px 18px)}
+.mq:before{top:4px}.mq:after{bottom:3px}
+.mq b{display:inline-block;background:#120F19;color:#FFC85A;padding:5px 12px;font-size:15px;box-shadow:0 0 0 2px #D3A24C}
+main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.paper{position:relative;background:#F1E7D0;color:#120F19;box-shadow:0 0 0 4px #120F19,8px 9px 0 rgba(0,0,0,.4);padding:18px 18px 16px;transform:rotate(-1deg);text-align:center;margin:10px 6px 26px}
+.paper .q{font-weight:700;font-size:15px;line-height:1.6}
+.paper .s{font-size:11px;color:#6A5C4E;margin-top:6px}
+h1{font-size:25px;line-height:1.35;color:#FFC85A;text-shadow:4px 4px 0 #7A2420;margin:0 0 6px;text-align:center}
+.sub{font-size:14px;color:#C9BDA6;text-align:center;line-height:1.6;margin:0 0 22px}
+label{display:block;font-weight:700;font-size:14px;color:#FFC85A;margin:18px 0 8px}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names button{border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:9px 11px;background:#D9CDB2;color:#120F19;box-shadow:0 0 0 3px #120F19}
+.names button[aria-pressed="true"]{background:#FFC85A;box-shadow:0 0 0 3px #120F19,0 0 0 6px #FFC85A}
+input[type=text],textarea{width:100%;font-family:inherit;font-size:17px;padding:12px 14px;border:none;background:#F4E8CF;color:#120F19;box-shadow:0 0 0 3px #120F19,inset 0 0 0 2px #D3A24C;border-radius:0;outline:none}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+input:focus,textarea:focus{box-shadow:0 0 0 3px #120F19,0 0 0 6px #FFC85A}
+.count{text-align:right;font-family:'VT323',monospace;font-size:18px;color:#8F87A3;margin-top:6px}
+.go{display:block;width:100%;margin-top:22px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:20px;padding:16px;background:#FFC85A;color:#120F19;box-shadow:0 0 0 4px #120F19,6px 6px 0 rgba(0,0,0,.4)}
+.go:disabled{opacity:.55;cursor:default}
+.msg{margin-top:16px;text-align:center;font-size:15px;line-height:1.6;min-height:24px}
+.msg.err{color:#FF8A7A}.msg.ok{color:#8FD3C9}
+.done{display:none;text-align:center;padding:30px 6px}
+.done .big{font-weight:700;font-size:26px;color:#FFC85A;margin-bottom:10px}
+.done p{color:#C9BDA6;line-height:1.7;font-size:15px}
+.again{margin-top:18px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:16px;padding:12px 18px;background:#D9CDB2;color:#120F19;box-shadow:0 0 0 3px #120F19}
+.adm{margin-top:30px}
+.adm .it{display:flex;gap:10px;align-items:flex-start;background:#1E1A28;box-shadow:0 0 0 2px #3A3448;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.adm .it b{color:#FFC85A;white-space:nowrap}.adm .it span{flex:1}
+.adm .it button{border:none;background:#A8352F;color:#F4E8CF;font-family:inherit;font-weight:700;padding:6px 10px;cursor:pointer}
+.home{display:block;text-align:center;margin-top:28px;color:#8F87A3;font-size:13px}
+</style>
+</head>
+<body>
+<div class="mq"><b>THE LAST REEL · 소감 남기기</b></div>
+<main>
+  <div class="paper"><div class="q">“살아 있는 모든 것에는 처음과 끝이 있다.<br>영원한 건 생명 없는 것들에서 찾아야 한다.”</div><div class="s">— 임진평·고희은, 『풍진동 시네마 천국』</div></div>
+  <section id="form">
+    <h1>14mm 마이크로시네마를<br>종료합니다.</h1>
+    <p class="sub">남긴 소감은 화면 속 내 캐릭터 위에<br>말풍선으로 떠요.</p>
+    <label>나는</label>
+    <div class="names" id="names" role="group" aria-label="이름 고르기"></div>
+    <input type="text" id="other" maxlength="12" placeholder="이름을 적어 주세요" aria-label="이름 직접 입력" style="display:none;margin-top:10px">
+    <label for="msg">소감 한마디</label>
+    <textarea id="msg" maxlength="120" placeholder="함께한 장면, 하고 싶었던 말..."></textarea>
+    <div class="count"><span id="cnt">0</span> / 120</div>
+    <button class="go" id="go" type="button">말풍선 띄우기 ▶</button>
+    <div class="msg" id="out" role="status" aria-live="polite"></div>
+  </section>
+  <section class="done" id="done">
+    <div class="big">말풍선이 떴어요!</div>
+    <p>화면 속 캐릭터 위를 봐 주세요.<br>고마운 사람이 더 있다면 한 번 더 남겨도 돼요.</p>
+    <button class="again" id="again" type="button">한 번 더 남기기</button>
+  </section>
+  <section class="adm" id="adm" hidden></section>
+  <a class="home" href="./">← 마이크로시네마로 돌아가기</a>
+</main>
+<script>
+(function () {
+  var NAMES = ["정윤하","서호영","남세은","김명진","이한나","조서연","신지희","양원진","김호열","구하연","박신규","강민정","박수진","김채훈"];
+  var who = "", box = document.getElementById("names"), other = document.getElementById("other");
+  function pick(n, b) {
+    who = n; [].forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    other.style.display = n === "__other" ? "block" : "none"; if (n === "__other") other.focus();
+  }
+  NAMES.concat(["__other"]).forEach(function (n) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = n === "__other" ? "그 외 · 직접 입력" : n; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { pick(n, b); }); box.appendChild(b);
+  });
+  var msg = document.getElementById("msg"), cnt = document.getElementById("cnt"), go = document.getElementById("go"), out = document.getElementById("out");
+  msg.addEventListener("input", function () { cnt.textContent = msg.value.length; });
+  function say(t, cls) { out.textContent = t; out.className = "msg " + (cls || ""); }
+  go.addEventListener("click", function () {
+    var name = who === "__other" ? other.value.trim() : who, m = msg.value.trim();
+    if (!name) return say("이름을 골라 주세요.", "err");
+    if (!m) return say("소감을 한 줄 적어 주세요.", "err");
+    go.disabled = true; say("보내는 중...");
+    fetch("api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, msg: m }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        go.disabled = false;
+        if (x.s === 200) { try { if (window.parent !== window) parent.postMessage({ type: "note-posted" }, location.origin); } catch (e) {} msg.value = ""; cnt.textContent = "0"; say(""); document.getElementById("form").style.display = "none"; document.getElementById("done").style.display = "block"; }
+        else if (x.s === 429) say("조금만 천천히! 몇 초 뒤에 다시 보내 주세요.", "err");
+        else if (x.s === 503) say("소감 저장소가 아직 연결되지 않았어요.", "err");
+        else say("보내지 못했어요. 잠시 후 다시 시도해 주세요.", "err");
+      }).catch(function () { go.disabled = false; say("인터넷 연결을 확인해 주세요.", "err"); });
+  });
+  document.getElementById("again").addEventListener("click", function () { document.getElementById("done").style.display = "none"; document.getElementById("form").style.display = "block"; msg.focus(); });
+  // 관리자: write.html?admin=1 → 키를 넣으면 소감 목록과 삭제 버튼
+  if (/[?&]admin=/.test(location.search)) {
+    var adm = document.getElementById("adm"); adm.hidden = false;
+    var key = sessionStorage.getItem("adk") || prompt("관리자 키");
+    if (key) { try { sessionStorage.setItem("adk", key); } catch (e) {} }
+    var load = function () {
+      fetch("api/notes", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        adm.innerHTML = "<label>관리자 · 소감 " + (j.notes || []).length + "개</label>";
+        (j.notes || []).slice().reverse().forEach(function (n) {
+          var it = document.createElement("div"); it.className = "it";
+          var b = document.createElement("b"); b.textContent = n.name; var s = document.createElement("span"); s.textContent = n.msg;
+          var x = document.createElement("button"); x.type = "button"; x.textContent = "삭제";
+          x.addEventListener("click", function () { if (!confirm("이 소감을 지울까요? 되돌릴 수 없어요.")) return;
+            fetch("api/notes?id=" + encodeURIComponent(n.id) + "&key=" + encodeURIComponent(key), { method: "DELETE" }).then(function (r) { if (r.status === 403) alert("관리자 키가 맞지 않아요."); load(); }); });
+          it.appendChild(b); it.appendChild(s); it.appendChild(x); adm.appendChild(it);
+        });
+      });
+    };
+    load();
+  }
+})();
+</script>
+</body>
+</html>
