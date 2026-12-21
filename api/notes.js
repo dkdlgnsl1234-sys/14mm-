@@ -1,6 +1,18 @@
 // 소감 말풍선 저장소 — Vercel 함수 + Upstash Redis(REST)
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// 연결할 때 붙인 이름(접두어)이 무엇이든 *_REST_API_URL / *_REST_API_TOKEN 짝을 찾아 씀
+function pickEnv() {
+  const E = process.env;
+  if (E.KV_REST_API_URL && E.KV_REST_API_TOKEN) return [E.KV_REST_API_URL, E.KV_REST_API_TOKEN];
+  if (E.UPSTASH_REDIS_REST_URL && E.UPSTASH_REDIS_REST_TOKEN) return [E.UPSTASH_REDIS_REST_URL, E.UPSTASH_REDIS_REST_TOKEN];
+  for (const k of Object.keys(E)) {
+    const m = k.match(/^(.*)_REST_API_URL$/) || k.match(/^(.*)_REDIS_REST_URL$/);
+    if (!m) continue;
+    const t = E[m[1] + "_REST_API_TOKEN"] || E[m[1] + "_REDIS_REST_TOKEN"];
+    if (t && /^https:/.test(E[k])) return [E[k], t];
+  }
+  return [null, null];
+}
+const [URL_, TOKEN] = pickEnv();
 const ADMIN = process.env.ADMIN_KEY || "";
 const KEY = "notes:v1";
 
