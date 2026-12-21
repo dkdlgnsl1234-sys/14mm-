@@ -52,10 +52,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #120F19,0 0 0 6px #FFC85A}
   <div class="paper"><div class="q">“살아 있는 모든 것에는 처음과 끝이 있다.<br>영원한 건 생명 없는 것들에서 찾아야 한다.”</div><div class="s">— 임진평·고희은, 『풍진동 시네마 천국』</div></div>
   <section id="form">
     <h1>14mm 마이크로시네마를<br>종료합니다.</h1>
-    <p class="sub">남긴 소감은 화면 속 내 캐릭터 위에<br>말풍선으로 떠요.</p>
-    <label>나는</label>
-    <div class="names" id="names" role="group" aria-label="이름 고르기"></div>
-    <input type="text" id="other" maxlength="12" placeholder="이름을 적어 주세요" aria-label="이름 직접 입력" style="display:none;margin-top:10px">
+    <p class="sub">남긴 소감은 화면 속 캐릭터 위에<br>말풍선으로 떠요. 이름은 남지 않아요.</p>
     <label for="msg">소감 한마디</label>
     <textarea id="msg" maxlength="120" placeholder="함께한 장면, 하고 싶었던 말..."></textarea>
     <div class="count"><span id="cnt">0</span> / 120</div>
@@ -72,25 +69,14 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #120F19,0 0 0 6px #FFC85A}
 </main>
 <script>
 (function () {
-  var NAMES = ["정윤하","서호영","남세은","김명진","이한나","조서연","신지희","양원진","김호열","구하연","박신규","강민정","박수진","김채훈"];
-  var who = "", box = document.getElementById("names"), other = document.getElementById("other");
-  function pick(n, b) {
-    who = n; [].forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    other.style.display = n === "__other" ? "block" : "none"; if (n === "__other") other.focus();
-  }
-  NAMES.concat(["__other"]).forEach(function (n) {
-    var b = document.createElement("button"); b.type = "button"; b.textContent = n === "__other" ? "그 외 · 직접 입력" : n; b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", function () { pick(n, b); }); box.appendChild(b);
-  });
   var msg = document.getElementById("msg"), cnt = document.getElementById("cnt"), go = document.getElementById("go"), out = document.getElementById("out");
   msg.addEventListener("input", function () { cnt.textContent = msg.value.length; });
   function say(t, cls) { out.textContent = t; out.className = "msg " + (cls || ""); }
   go.addEventListener("click", function () {
-    var name = who === "__other" ? other.value.trim() : who, m = msg.value.trim();
-    if (!name) return say("이름을 골라 주세요.", "err");
+    var m = msg.value.trim();
     if (!m) return say("소감을 한 줄 적어 주세요.", "err");
     go.disabled = true; say("보내는 중...");
-    fetch("api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, msg: m }) })
+    fetch("api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ msg: m }) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (x) {
         go.disabled = false;
