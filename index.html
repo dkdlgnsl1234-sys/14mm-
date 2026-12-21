@@ -492,8 +492,9 @@ function nslotFor(name) {
   return "__crew";
 }
 function nfetch() {
+  if (document.hidden) return;
   var c = ncfg(); var url = c.mock || "api/notes";
-  fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+  fetch(url, { cache: "no-store" }).then(function (r) {
     NOTES.status = r.status; return r.status === 200 ? r.json() : null;
   }).then(function (j) {
     var hint = document.querySelector("#nlayer .nhint");

@@ -17,6 +17,7 @@ module.exports = async (req, res) => {
   if (!URL_ || !TOKEN) return res.status(503).json({ error: "storage" });
   try {
     if (req.method === "GET") {
+      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=4, stale-while-revalidate=4");
       const raw = await redis(["LRANGE", KEY, "0", "299"]);
       const notes = (raw || []).map((s) => { try { return JSON.parse(s); } catch (e) { return null; } }).filter(Boolean).reverse();
       return res.status(200).json({ notes });
